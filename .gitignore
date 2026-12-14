@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environment
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Dataset files
+data/raw/*
+data/processed/*.csv
+
+# Dashboard backups
+app/*backup*.py
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+*.log
