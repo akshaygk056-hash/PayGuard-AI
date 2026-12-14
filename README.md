@@ -1,59 +1,136 @@
-# 🛡️ PayGuard AI
+# PayGuard AI
 ### Explainable AI-Powered Payment Fraud and Risk Detection System
 
-PayGuard AI is a machine learning research prototype that analyses financial transactions, estimates fraud probability, assigns risk levels, and explains model predictions using SHAP.
+PayGuard AI is a machine learning-based fraud detection research prototype designed to identify potentially fraudulent financial transactions, estimate fraud probability, classify transaction risk and explain model predictions using SHAP.
 
-## 🚀 Project Overview
+The project demonstrates how machine learning and explainable AI can support payment risk monitoring.
 
-Financial transaction fraud detection is challenging because fraudulent transactions are rare compared with legitimate transactions.
+**Project Status:** Research Prototype  
+**Selected Model:** Random Forest  
+**Dashboard:** Streamlit  
+**Explainability:** SHAP
 
-PayGuard AI explores how machine learning and explainable AI can help identify potentially suspicious transactions and support risk investigation.
+---
 
-## ✨ Key Features
+## 1. Problem Statement
 
-- **Fraud Detection:** Machine learning models for transaction classification.
-- **Risk Assessment:** LOW, MEDIUM and HIGH risk categorisation.
-- **Explainable AI:** SHAP-based explanations for individual predictions.
-- **Interactive Dashboard:** Streamlit-based user interface.
-- **Batch Analysis:** Upload CSV files and analyse multiple transactions.
-- **Analytics:** Visual summaries of risk levels and predictions.
-- **Report Export:** Download transaction analysis results.
+Digital payment systems face the challenge of identifying fraudulent transactions among a large volume of legitimate transactions.
 
-## 🧠 Machine Learning Models
+Traditional rule-based systems may struggle to identify complex transaction patterns.
 
-The following algorithms were evaluated:
+PayGuard AI explores a machine learning-based approach to detect suspicious transactions and provide explainable risk predictions.
 
-1. Logistic Regression
-2. Random Forest
-3. XGBoost
+## 2. Project Overview
 
-Random Forest was selected as the final model based on the evaluated results.
+The system uses an anonymised European Credit Card Fraud Detection dataset to train and evaluate machine learning models.
 
-## 📊 Final Model Evaluation
+It provides:
 
-The selected Random Forest model was evaluated on a held-out test split.
+- Fraud probability estimation.
+- Transaction risk classification.
+- Batch transaction analysis.
+- Model performance evaluation.
+- Individual prediction explanations using SHAP.
+- Interactive fraud analytics dashboard.
 
-| Metric | Result |
+**Important:** This project uses a public anonymised credit card dataset. It is not trained on Razorpay transaction logs and is not connected to live Razorpay payment systems.
+
+## 3. Key Features
+
+- Machine learning-based fraud detection.
+- Random Forest-based risk prediction.
+- Fraud probability estimation.
+- LOW, MEDIUM and HIGH risk classification.
+- SHAP-based model explainability.
+- CSV-based batch transaction analysis.
+- Interactive Streamlit dashboard.
+- Downloadable prediction results.
+- Risk analytics and high-risk transaction monitoring.
+
+## 4. Machine Learning Models
+
+Three machine learning algorithms were implemented and evaluated:
+
+1. Logistic Regression – Baseline model.
+2. Random Forest – Ensemble learning model.
+3. XGBoost – Gradient boosting model.
+
+Random Forest was selected based on the model comparison results and subsequently evaluated using a separate train-validation-test workflow.
+
+## 5. Final Model Evaluation
+
+**Selected Model:** Random Forest
+
+**Test Dataset Size:** 56,962 transactions
+
+**Selected Classification Threshold:** 0.50
+
+| Evaluation Metric | Result |
 |---|---:|
 | Precision | 85.42% |
 | Recall | 82.83% |
-| F1-score | 84.10% |
+| F1-Score | 84.10% |
 | PR-AUC | 85.56% |
-| Decision threshold | 0.50 |
 
-Test-set confusion matrix:
+### Confusion Matrix
 
 | | Predicted Legitimate | Predicted Fraud |
 |---|---:|---:|
 | Actual Legitimate | 56,849 | 14 |
 | Actual Fraud | 17 | 82 |
 
-These results apply to the evaluated dataset split and should not be interpreted as guaranteed real-world payment fraud performance.
+The model correctly identified 82 of the 99 actual fraud cases in the test set.
 
-## 📁 Project Structure
+These results are based on a stratified random holdout split, not a chronological evaluation. Further temporal validation is required before real-world deployment.
+
+## 6. Dashboard Screenshots
+
+### Overview Dashboard
+
+![PayGuard AI Overview](screenshots/overview.png)
+
+### Transaction Analysis and Explainability
+
+![Transaction Analysis](screenshots/transaction-analysis.png)
+
+### Risk Analytics Dashboard
+
+![Risk Analytics](screenshots/risk-analytics.png)
+
+## 7. Project Architecture
+
+The system follows this workflow:
+
+**Transaction Dataset → Data Preprocessing → Model Training → Fraud Probability Prediction → Risk Classification → SHAP Explainability → Streamlit Dashboard**
+
+### Architecture Components
+
+1. **Data Input:** Anonymised transaction dataset.
+2. **Preprocessing:** Data preparation and stratified dataset splitting.
+3. **Model Training:** Logistic Regression, Random Forest and XGBoost.
+4. **Risk Prediction:** Trained Random Forest model estimates fraud probability.
+5. **Risk Classification:** Predictions are categorised into LOW, MEDIUM and HIGH risk bands.
+6. **Explainability:** SHAP provides feature contribution explanations.
+7. **Dashboard:** Streamlit presents predictions, metrics and analytics.
+
+## 8. Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
+- SHAP
+- Matplotlib
+- Seaborn
+- Streamlit
+- Joblib
+- Git and GitHub
+
+## 9. Project Structure
 
 ```text
-payguard-AI/
+PayGuard-AI/
 │
 ├── app/
 │   └── streamlit_app.py
@@ -63,8 +140,8 @@ payguard-AI/
 │   └── processed/
 │
 ├── models/
-│   ├── payguard_random_forest.pkl
-│   └── best_threshold.pkl
+│   ├── best_threshold.pkl
+│   └── payguard_random_forest.pkl
 │
 ├── notebooks/
 │   ├── 01_data_exploration.py
@@ -79,88 +156,122 @@ payguard-AI/
 │   └── 11_model_evaluation.py
 │
 ├── reports/
+│   ├── classification_report.txt
+│   ├── confusion_matrix.png
+│   ├── final_evaluation_metrics.csv
+│   └── model_comparison.csv
+│
+├── screenshots/
+│   ├── overview.png
+│   ├── transaction-analysis.png
+│   └── risk-analytics.png
+│
 ├── src/
 │   └── risk_engine.py
 │
 ├── requirements.txt
-├── .gitignore
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-## 🛠️ Technologies Used
+## 10. Installation and Setup
 
-- Python
-- Pandas and NumPy
-- Scikit-learn
-- XGBoost
-- SHAP
-- Matplotlib and Seaborn
-- Streamlit
-- Joblib
-
-## ⚙️ Installation and Setup
-
-Clone the repository:
+### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd payguard-AI
+git clone https://github.com/akshaygk056-hash/PayGuard-AI.git
+cd PayGuard-AI
 ```
 
-Create and activate a virtual environment:
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
+```
+
+Activate it on macOS or Linux:
+
+```bash
 source .venv/bin/activate
 ```
 
-Install dependencies:
+### Step 3: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Place the required dataset in `data/raw/` and ensure the trained model files are present in `models/`.
+### Step 4: Download the Dataset
 
-Run the dashboard:
+Download the European Credit Card Fraud Detection dataset from Kaggle.
+
+Place the downloaded `creditcard.csv` file inside:
+
+```text
+data/raw/creditcard.csv
+```
+
+The dataset is not included in this GitHub repository.
+
+### Step 5: Run the Dashboard
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
-## 📂 Dataset
+Open the local URL displayed in your terminal.
 
-This project uses the European Credit Card Fraud Detection dataset, which contains anonymised transaction features.
+## 11. Dataset Information
 
-- The dataset contains 284,807 transactions.
-- It includes 492 labelled fraudulent transactions.
-- Features V1–V28 are anonymised PCA-transformed variables.
-- The target column is `Class`.
+**Dataset:** European Credit Card Fraud Detection
 
-The dataset is not actual Razorpay transaction data.
+**Source:** Kaggle
 
-## 🔍 Explainable AI
+- Total transactions: 284,807
+- Legitimate transactions: 284,315
+- Fraudulent transactions: 492
+- Total features: 30 input features and 1 target label.
 
-SHAP (SHapley Additive exPlanations) is used to investigate how individual input features influence model predictions.
+The dataset contains anonymised PCA-transformed features V1–V28, along with Time and Amount.
 
-This helps make model behaviour more interpretable. However, anonymised PCA features do not reveal the real-world meaning of a particular transaction attribute.
+The original dataset is excluded from this repository because of its size.
 
-## ⚠️ Limitations
+## 12. Explainable AI
 
-- This is an academic research prototype.
-- It is not integrated with Razorpay or any live payment gateway.
-- The dataset is anonymised and does not represent actual Razorpay customer transactions.
-- Risk categories are provisional probability bands, not calibrated business policies.
-- Model performance on new real-world data may differ from the reported test results.
+PayGuard AI integrates SHAP (SHapley Additive exPlanations) to interpret model predictions.
 
-## 🎯 Future Improvements
+SHAP is used to:
 
-- Evaluate using chronological and out-of-time validation.
-- Explore real-world payment risk features.
-- Improve model calibration and threshold selection.
-- Add investigation workflows and richer explanations.
-- Explore secure payment gateway integration.
+- Analyse feature contributions.
+- Explain individual transaction predictions.
+- Understand how input features influence fraud probability.
 
-## 👨‍💻 Project Status
+Since the dataset features V1–V28 are anonymised, their semantic real-world meanings cannot be directly interpreted.
 
-Research prototype — developed for exploring machine learning-based fraud detection and explainable risk analysis. 
+## 13. Limitations
+
+- Uses a public anonymised credit card dataset rather than Razorpay payment data.
+- Does not process live payment transactions.
+- Risk bands are provisional and not calibrated business policies.
+- Dataset features V1–V28 do not have directly interpretable business meanings.
+- Evaluation uses a stratified random split rather than chronological validation.
+- Further testing is required before production deployment.
+
+## 14. Future Improvements
+
+- Evaluate using time-based validation.
+- Explore additional fraud detection algorithms.
+- Improve model calibration and risk thresholds.
+- Integrate payment-specific transaction features.
+- Investigate real-time transaction monitoring.
+- Explore deployment-ready APIs and scalable infrastructure.
+
+## 15. Project Author
+
+**Akshay G K**
+
+GitHub: https://github.com/akshaygk056-hash
+
+---
+
+*PayGuard AI is an academic and research prototype exploring explainable machine learning for financial fraud detection.*
